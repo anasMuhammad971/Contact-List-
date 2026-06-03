@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form, .remove-section {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Contact Management System</h1>
+
+    <form onsubmit="addContact(event)">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="phone" placeholder="Phone Number" required>
+        <button type="submit">Add Contact</button>
+    </form>
+
+    <div class="remove-section">
+        <input type="text" id="removeName" placeholder="Enter Name to Remove">
+        <button onclick="removeContact()">Remove Contact</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+            </tr>
+        </thead>
+        <tbody id="contactTable"></tbody>
+    </table>
+
+    <script>
+        let data = {
+            contacts: [
+                {
+                    name: "Ali Khan",
+                    email: "ali@example.com",
+                    phoneNumber: "03001234567"
+                },
+                {
+                    name: "Sara Ahmed",
+                    email: "sara@example.com",
+                    phoneNumber: "03111234567"
+                },
+                {
+                    name: "Usman Tariq",
+                    email: "usman@example.com",
+                    phoneNumber: "03221234567"
+                }
+            ]
+        };
+
+        function displayContacts() {
+            let table = document.getElementById("contactTable");
+            table.innerHTML = "";
+
+            data.contacts.forEach(contact => {
+                let row = `
+                    <tr>
+                        <td>${contact.name}</td>
+                        <td>${contact.email}</td>
+                        <td>${contact.phoneNumber}</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function addContact(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+
+            if (!name || !email || !phone) {
+                alert("All fields are required!");
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                alert("Invalid email format!");
+                return;
+            }
+
+            data.contacts.push({
+                name,
+                email,
+                phoneNumber: phone
+            });
+
+            displayContacts();
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("phone").value = "";
+        }
+
+        function removeContact() {
+            let nameToRemove = document.getElementById("removeName").value.trim();
+
+            if (!nameToRemove) {
+                alert("Please enter a name to remove.");
+                return;
+            }
+
+            let originalLength = data.contacts.length;
+
+            data.contacts = data.contacts.filter(
+                contact => contact.name.toLowerCase() !== nameToRemove.toLowerCase()
+            );
+
+            if (data.contacts.length === originalLength) {
+                alert("Contact not found.");
+            } else {
+                alert("Contact removed successfully.");
+            }
+
+            displayContacts();
+            document.getElementById("removeName").value = "";
+        }
+
+        displayContacts();
+    </script>
+
+</body>
+</html>
